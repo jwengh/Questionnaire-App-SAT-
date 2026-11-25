@@ -1,0 +1,14 @@
+{
+  "name": "SAT Trials Questionnaire",
+  "short_name": "SAT Survey",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f4ef",
+  "theme_color": "#1f2a1d",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
