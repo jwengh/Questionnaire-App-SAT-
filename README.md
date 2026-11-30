@@ -45,6 +45,7 @@ Any https host works (Netlify Drop, a university web server, etc.).
 
 ## 4. Researcher settings (PIN-protected; default PIN `1234`, change it under Device)
 
+- **Edit questions:** see section 6.
 - **View (per row):** opens one participant's full answers on the iPad: slider scores (0–100), comfort grid choices, typed answers, and playable voice recordings.
 - **Conditions** and **Second selection (Configuration):** add, rename, reorder or remove the options at any time, and rename the "Configuration" heading. Data already collected keeps its original labels. Removing every Configuration option hides that selection.
 - **Export all (ZIP with audio):** builds a ZIP on the iPad. Use **Share / Save to Files**, AirDrop or Mail. This works offline, except Mail.
@@ -69,7 +70,22 @@ Any https host works (Netlify Drop, a university web server, etc.).
 - To lock participants into the app, go to Settings › Accessibility › **Guided Access**, then triple-click the top button while in the app.
 - iPadOS may ask for microphone permission again after the app has been fully closed. Have participants tap **Allow**.
 
-## 6. Changing the app later
+## 6. Editing the questions (no coding needed)
 
-- **Question wording, adding or removing questions:** edit the `SURVEY` block near the top of the `<script>` in `index.html`. The default conditions, default PIN and whether the slider shows its number (`SHOW_SLIDER_VALUE`) are set just above it.
-- After changing `index.html`, also change `CACHE_VERSION` in `sw.js` (e.g. `v1.2.1`), then upload both. Each iPad picks up the new version the next time the app is opened while online. Saved data is not affected.
+Go to **Researcher settings › Questions › Edit questions**. You can:
+- reword any question, section title or instructions, and the slider end labels;
+- add new questions: **Slider 0–100**, **Checkbox grid** (rows × options, single or multiple choice), or **Open-ended** (type / dictate / voice);
+- delete, reorder or move questions between sections, and add or remove sections;
+- mark questions as required, and choose which section shows the body diagram.
+
+Tap **Save** to start using the changes. Some things to know:
+- **Changes apply only to new questionnaires.** A questionnaire that is already started or saved keeps the exact wording it was answered with.
+- **Nothing collected is lost.** Exports include every question ever answered on that iPad. A deleted question still appears at the end of the spreadsheet, marked "(not in current version)" in the codebook. The `questionnaire_version` column shows which version each participant saw (0 = original), and `backup.json` has the full wording of every version.
+- **Each question keeps its own spreadsheet column** (shown in the editor, e.g. `q3`). Fix typos freely, but for a question that asks something different, add a new question rather than rewording an old one, so the data stays comparable.
+- **Edits are saved per device.** To use the same questions on every iPad, edit on one device, tap **Export questionnaire file**, and send the file to each iPad (AirDrop is easiest). Then on each iPad tap **Import questionnaire file…**, check the questions and tap **Save**. You can also edit on a computer by opening the site in a browser and exporting the file from there.
+- **Reset to original questions** restores the original SAT questionnaire (after you tap Save).
+- Q1 (Participant ID) and Q2 (Condition / Configuration) are set under **Conditions** and **Second selection**, not in the question editor.
+
+## 7. Updating the app itself
+
+When you receive a new version, upload the new files over the old ones on GitHub (**Add file › Upload files › Commit changes**). The iPads update the next time the app is opened with internet. Saved data and edited questions are kept.
