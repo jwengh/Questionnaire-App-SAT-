@@ -237,7 +237,7 @@ code{font-size:13px;background:#eef0e8;padding:1px 5px;border-radius:5px}
    over the network. Use "Researcher settings" to export.
    ===================================================================== */
 
-const APP_VERSION = '1.4.0';
+const APP_VERSION = '1.5.0';
 const DEFAULT_CONDITIONS = ['CTS', 'DICE'];   // editable in Researcher settings
 const DEFAULT_PIN = '1234';                   // change in Researcher settings
 const DEFAULT_CONFIGS = ['55 degrees', '60 (CTS)', '60 (DICE sized)', '70'];  // editable in Researcher settings
@@ -304,21 +304,21 @@ const ORIGINAL_SURVEY = {
     }
   ]
 };
-/* DEFAULT questionnaire for new sessions (revision 1, from SAT_questions_20261130-1255.json).
+/* DEFAULT questionnaire for new sessions (revision 2: first page split into two, Nov 30).
    Researchers can still edit in the app (Researcher settings › Edit questions); on-device edits override this. */
 const DEFAULT_SURVEY = {
   "title": "SAT Trials",
-  "nextId": 23,
-  "revision": 1,
+  "nextId": 34,
+  "revision": 2,
   "sections": [
     {
       "title": "Lethality skills",
       "intro": "Below are some basic skills that are necessary for lethality and survivability in combat. Please rate how confident you are in the following skills when in the current equipped condition:",
       "questions": [
         {
-          "id": "q6",
+          "id": "q23",
           "type": "slider",
-          "text": "Ability to quickly and accurately acquire the target through the sight",
+          "text": "Ability to engage and defeat the enemy",
           "anchors": [
             "Unacceptable",
             "",
@@ -326,20 +326,45 @@ const DEFAULT_SURVEY = {
           ]
         },
         {
-          "id": "q3",
+          "id": "q24",
           "type": "slider",
-          "text": "Ability to aim and shoot the weapon",
+          "text": "Ability to aim",
           "anchors": [
             "Unacceptable",
             "",
             "Acceptable"
-          ],
-          "required": true
+          ]
+        },
+        {
+          "id": "q25",
+          "type": "slider",
+          "text": "Ability to shoot",
+          "anchors": [
+            "Unacceptable",
+            "",
+            "Acceptable"
+          ]
         },
         {
           "id": "q4",
           "type": "slider",
-          "text": "Ability to accurately hit the target",
+          "text": "Ability to hit targets effectively",
+          "anchors": [
+            "Unacceptable",
+            "",
+            "Acceptable"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Weapon handling",
+      "intro": "Please rate the following when firing the weapon in your current equipped condition:",
+      "questions": [
+        {
+          "id": "q26",
+          "type": "slider",
+          "text": "How natural did the contact between the weapon and the shoulder feel?",
           "anchors": [
             "Unacceptable",
             "",
@@ -349,7 +374,7 @@ const DEFAULT_SURVEY = {
         {
           "id": "q5",
           "type": "slider",
-          "text": "How was the cheek weld while aiming the weapon",
+          "text": "How was the cheek weld while aiming the weapon?",
           "anchors": [
             "Unacceptable",
             "",
@@ -357,9 +382,9 @@ const DEFAULT_SURVEY = {
           ]
         },
         {
-          "id": "q7",
+          "id": "q27",
           "type": "slider",
-          "text": "Weapon stability and ability to manage the recoil",
+          "text": "How much freedom of movement did you have when shouldering the weapon?",
           "anchors": [
             "Unacceptable",
             "",
@@ -367,9 +392,9 @@ const DEFAULT_SURVEY = {
           ]
         },
         {
-          "id": "q21",
+          "id": "q28",
           "type": "slider",
-          "text": "Ability to move the weapon when aiming",
+          "text": "How comfortable was the armour in the standing firing position?",
           "anchors": [
             "Unacceptable",
             "",
@@ -377,9 +402,49 @@ const DEFAULT_SURVEY = {
           ]
         },
         {
-          "id": "q22",
+          "id": "q29",
           "type": "slider",
-          "text": "Ability to control the weapon when transitioning between tasks",
+          "text": "How comfortable was the armour in the kneeling firing position?",
+          "anchors": [
+            "Unacceptable",
+            "",
+            "Acceptable"
+          ]
+        },
+        {
+          "id": "q30",
+          "type": "slider",
+          "text": "How comfortable was the armour in the prone firing position?",
+          "anchors": [
+            "Unacceptable",
+            "",
+            "Acceptable"
+          ]
+        },
+        {
+          "id": "q31",
+          "type": "slider",
+          "text": "How stable did the rifle feel during aiming?",
+          "anchors": [
+            "Unacceptable",
+            "",
+            "Acceptable"
+          ]
+        },
+        {
+          "id": "q32",
+          "type": "slider",
+          "text": "How stable did the rifle feel after recoil?",
+          "anchors": [
+            "Unacceptable",
+            "",
+            "Acceptable"
+          ]
+        },
+        {
+          "id": "q33",
+          "type": "slider",
+          "text": "How confident were you in your ability to shoot accurately?",
           "anchors": [
             "Unacceptable",
             "",
@@ -1585,7 +1650,7 @@ function buildCodebook(QS) {
   rows.push(['participant_id', 1, 'Participant ID #', 'text', '']);
   rows.push(['condition', 2, 'Current Condition', 'category', S.settings.conditions.join(' | ')]);
   rows.push(['configuration', 2, S.settings.configLabel, 'category', S.settings.configs.join(' | ')]);
-  rows.push(['questionnaire_version', '', 'Version of the questions this participant answered', 'number', '0 = original PDF wording; 1 = updated default (Nov 30); goes up by 1 each time questions are edited and saved on a device. Exact wording of every version is in backup.json']);
+  rows.push(['questionnaire_version', '', 'Version of the questions this participant answered', 'number', '0 = original PDF wording; 1 = updated default (Nov 30); 2 = first page split into two pages (Nov 30); goes up by 1 each time questions are edited and saved on a device. Exact wording of every version is in backup.json']);
   rows.push(['status', '', 'Completion status', 'category', 'complete | ended_early | in_progress']);
   rows.push(['started_at', '', 'Start time (local, ISO 8601)', 'datetime', '']);
   rows.push(['ended_at', '', 'Submit/end time (local, ISO 8601)', 'datetime', '']);
