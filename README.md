@@ -83,7 +83,7 @@ Tap **Save** to start using the changes. Some things to know:
 - **Nothing collected is lost.** Exports include every question ever answered on that iPad. A deleted question still appears at the end of the spreadsheet, marked "(not in current version)" in the codebook. The `questionnaire_version` column shows which version each participant saw (0 = original), and `backup.json` has the full wording of every version.
 - **Each question keeps its own spreadsheet column** (shown in the editor, e.g. `q3`). Fix typos freely, but for a question that asks something different, add a new question rather than rewording an old one, so the data stays comparable.
 - **Edits are saved per device.** To use the same questions on every iPad, edit on one device, tap **Export questionnaire file**, and send the file to each iPad (AirDrop is easiest). Then on each iPad tap **Import questionnaire file…**, check the questions and tap **Save**. You can also edit on a computer by opening the site in a browser and exporting the file from there.
-- **Reset to original questions** restores the original SAT questionnaire (after you tap Save).
+- **Reset to default questions** restores the built-in questionnaire (after you tap Save). Use this on any device that has its own older edits and should switch to the built-in questions.
 - Q1 (Participant ID) and Q2 (Condition / Configuration) are set under **Conditions** and **Second selection**, not in the question editor.
 
 ## 7. Updating the app itself
