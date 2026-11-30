@@ -237,7 +237,7 @@ code{font-size:13px;background:#eef0e8;padding:1px 5px;border-radius:5px}
    over the network. Use "Researcher settings" to export.
    ===================================================================== */
 
-const APP_VERSION = '1.5.0';
+const APP_VERSION = '1.6.0';
 const DEFAULT_CONDITIONS = ['CTS', 'DICE'];   // editable in Researcher settings
 const DEFAULT_PIN = '1234';                   // change in Researcher settings
 const DEFAULT_CONFIGS = ['55 degrees', '60 (CTS)', '60 (DICE sized)', '70'];  // editable in Researcher settings
@@ -304,12 +304,12 @@ const ORIGINAL_SURVEY = {
     }
   ]
 };
-/* DEFAULT questionnaire for new sessions (revision 2: first page split into two, Nov 30).
+/* DEFAULT questionnaire for new sessions (revision 3: page 1 confidence scale, neutral midpoints on pages 2–4, Nov 30).
    Researchers can still edit in the app (Researcher settings › Edit questions); on-device edits override this. */
 const DEFAULT_SURVEY = {
   "title": "SAT Trials",
   "nextId": 34,
-  "revision": 2,
+  "revision": 3,
   "sections": [
     {
       "title": "Lethality skills",
@@ -320,9 +320,9 @@ const DEFAULT_SURVEY = {
           "type": "slider",
           "text": "Ability to engage and defeat the enemy",
           "anchors": [
-            "Unacceptable",
+            "Not at all confident",
             "",
-            "Acceptable"
+            "Extremely confident"
           ]
         },
         {
@@ -330,9 +330,9 @@ const DEFAULT_SURVEY = {
           "type": "slider",
           "text": "Ability to aim",
           "anchors": [
-            "Unacceptable",
+            "Not at all confident",
             "",
-            "Acceptable"
+            "Extremely confident"
           ]
         },
         {
@@ -340,9 +340,9 @@ const DEFAULT_SURVEY = {
           "type": "slider",
           "text": "Ability to shoot",
           "anchors": [
-            "Unacceptable",
+            "Not at all confident",
             "",
-            "Acceptable"
+            "Extremely confident"
           ]
         },
         {
@@ -350,9 +350,9 @@ const DEFAULT_SURVEY = {
           "type": "slider",
           "text": "Ability to hit targets effectively",
           "anchors": [
-            "Unacceptable",
+            "Not at all confident",
             "",
-            "Acceptable"
+            "Extremely confident"
           ]
         }
       ]
@@ -367,7 +367,7 @@ const DEFAULT_SURVEY = {
           "text": "How natural did the contact between the weapon and the shoulder feel?",
           "anchors": [
             "Unacceptable",
-            "",
+            "Neutral",
             "Acceptable"
           ]
         },
@@ -377,7 +377,7 @@ const DEFAULT_SURVEY = {
           "text": "How was the cheek weld while aiming the weapon?",
           "anchors": [
             "Unacceptable",
-            "",
+            "Neutral",
             "Acceptable"
           ]
         },
@@ -387,7 +387,7 @@ const DEFAULT_SURVEY = {
           "text": "How much freedom of movement did you have when shouldering the weapon?",
           "anchors": [
             "Unacceptable",
-            "",
+            "Neutral",
             "Acceptable"
           ]
         },
@@ -397,7 +397,7 @@ const DEFAULT_SURVEY = {
           "text": "How comfortable was the armour in the standing firing position?",
           "anchors": [
             "Unacceptable",
-            "",
+            "Neutral",
             "Acceptable"
           ]
         },
@@ -407,7 +407,7 @@ const DEFAULT_SURVEY = {
           "text": "How comfortable was the armour in the kneeling firing position?",
           "anchors": [
             "Unacceptable",
-            "",
+            "Neutral",
             "Acceptable"
           ]
         },
@@ -417,7 +417,7 @@ const DEFAULT_SURVEY = {
           "text": "How comfortable was the armour in the prone firing position?",
           "anchors": [
             "Unacceptable",
-            "",
+            "Neutral",
             "Acceptable"
           ]
         },
@@ -427,7 +427,7 @@ const DEFAULT_SURVEY = {
           "text": "How stable did the rifle feel during aiming?",
           "anchors": [
             "Unacceptable",
-            "",
+            "Neutral",
             "Acceptable"
           ]
         },
@@ -437,7 +437,7 @@ const DEFAULT_SURVEY = {
           "text": "How stable did the rifle feel after recoil?",
           "anchors": [
             "Unacceptable",
-            "",
+            "Neutral",
             "Acceptable"
           ]
         },
@@ -447,7 +447,7 @@ const DEFAULT_SURVEY = {
           "text": "How confident were you in your ability to shoot accurately?",
           "anchors": [
             "Unacceptable",
-            "",
+            "Neutral",
             "Acceptable"
           ]
         }
@@ -520,7 +520,7 @@ const DEFAULT_SURVEY = {
           "text": "Please rate the overall comfort of the current equipment worn",
           "anchors": [
             "Unacceptable",
-            "",
+            "Neutral",
             "Acceptable"
           ]
         },
@@ -530,7 +530,7 @@ const DEFAULT_SURVEY = {
           "text": "Please rate the comfort of butt-resting the weapon",
           "anchors": [
             "Unacceptable",
-            "",
+            "Neutral",
             "Acceptable"
           ]
         }
@@ -546,7 +546,7 @@ const DEFAULT_SURVEY = {
           "text": "Please rank your ability to transition between positions",
           "anchors": [
             "Unacceptable",
-            "",
+            "Neutral",
             "Acceptable"
           ]
         },
@@ -556,7 +556,7 @@ const DEFAULT_SURVEY = {
           "text": "Please rank your ability to accurately position your weapon",
           "anchors": [
             "Unacceptable",
-            "",
+            "Neutral",
             "Acceptable"
           ]
         },
@@ -566,7 +566,7 @@ const DEFAULT_SURVEY = {
           "text": "Please rank your overall mobility",
           "anchors": [
             "Unacceptable",
-            "",
+            "Neutral",
             "Acceptable"
           ]
         },
@@ -576,7 +576,7 @@ const DEFAULT_SURVEY = {
           "text": "Rank how much physical exertion you are experiencing for this current equipment configuration",
           "anchors": [
             "Low",
-            "",
+            "Neutral",
             "Extremely high"
           ]
         },
@@ -586,7 +586,7 @@ const DEFAULT_SURVEY = {
           "text": "How much does the equipment modify movement",
           "anchors": [
             "Low",
-            "",
+            "Neutral",
             "Extremely high"
           ]
         },
@@ -596,7 +596,7 @@ const DEFAULT_SURVEY = {
           "text": "Does the equipment hinder movement",
           "anchors": [
             "Low",
-            "",
+            "Neutral",
             "Extremely high"
           ]
         }
@@ -1650,7 +1650,7 @@ function buildCodebook(QS) {
   rows.push(['participant_id', 1, 'Participant ID #', 'text', '']);
   rows.push(['condition', 2, 'Current Condition', 'category', S.settings.conditions.join(' | ')]);
   rows.push(['configuration', 2, S.settings.configLabel, 'category', S.settings.configs.join(' | ')]);
-  rows.push(['questionnaire_version', '', 'Version of the questions this participant answered', 'number', '0 = original PDF wording; 1 = updated default (Nov 30); 2 = first page split into two pages (Nov 30); goes up by 1 each time questions are edited and saved on a device. Exact wording of every version is in backup.json']);
+  rows.push(['questionnaire_version', '', 'Version of the questions this participant answered', 'number', '0 = original PDF wording; 1 = updated default (Nov 30); 2 = first page split into two pages (Nov 30); 3 = page 1 confidence labels and neutral midpoints on pages 2–4 (Nov 30); goes up by 1 each time questions are edited and saved on a device. Exact wording of every version is in backup.json']);
   rows.push(['status', '', 'Completion status', 'category', 'complete | ended_early | in_progress']);
   rows.push(['started_at', '', 'Start time (local, ISO 8601)', 'datetime', '']);
   rows.push(['ended_at', '', 'Submit/end time (local, ISO 8601)', 'datetime', '']);
